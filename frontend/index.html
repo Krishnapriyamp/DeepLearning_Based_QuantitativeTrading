@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trade Genius</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Hero Section (stock2 image) -->
+  <div class="hero-section">
+    <img src="images/stock3.jpg" alt="Stock Market" class="hero-image">
+    <div class="hero-overlay">
+      <h1>TRADE GENIUS</h1>
+      <p>Stay ahead of the market with our advanced analytics and insights.</p>
+    </div>
+  </div>
+
+  <!-- Main Container with the Form -->
+  <div class="container">
+    
+    <h2>Monitor Your Stocks</h2>
+
+    <!-- Stock Selection -->
+    <label for="stockSymbol">Select Stock:</label>
+    <select id="stockSymbol">
+      <option value="AAPL">Apple (AAPL)</option>
+      <option value="GOOGL">Alphabet (GOOGL)</option>
+      <option value="AMZN">Amazon (AMZN)</option>
+      <option value="RELIANCE.NS">Reliance Industries (RELIANCE.NS)</option>
+      <option value="TCS.NS">Tata Consultancy Services (TCS.NS)</option>
+      <option value="HDFCBANK.NS">HDFC Bank (HDFCBANK.NS)</option>
+      <option value="INFY.NS">Infosys (INFY.NS)</option>
+      <option value="ICICIBANK.NS">ICICI Bank (ICICIBANK.NS)</option>
+      <option value="SBIN.NS">State Bank of India (SBIN.NS)</option>
+      <option value="MARUTI.NS">Maruti Suzuki (MARUTI.NS)</option>
+      <option value="BHARTIARTL.NS">Bharti Airtel (BHARTIARTL.NS)</option>
+      <option value="INDUSINDBK.NS">IndusInd Bank (INDUSINDBK.NS)</option>
+      <option value="IRFC.NS">Indian Railway Finance Corporation (IRFC.NS)</option>
+      <option value="KALYANKJIL.NS">Kalyan Jewellers India Limited(KALYANKJIL.NS)</option>
+      <!-- Add more if needed -->
+    </select>
+
+    <!-- Budget Input -->
+    <label for="budget">Enter Your Budget ($):</label>
+    <input type="number" id="budget" placeholder="e.g., 5000" />
+
+    <!-- Submit Button -->
+    <button id="tradeBtn">Get Trade Recommendation</button>
+
+    <!-- Output Section -->
+    <div id="result"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

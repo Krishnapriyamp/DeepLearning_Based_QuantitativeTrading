@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trade Recommendation</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background: url("frontend\images\stock4.jpg") no-repeat center center fixed;
+      background-size: cover;
+}
+  </style>
+  <script src="https://s3.tradingview.com/tv.js"></script> <!-- TradingView Widget -->
+</head>
+<body>
+  <!-- Centered Recommendation Box -->
+  <div class="recommendation-container">
+    <h2>Your Trade Recommendation</h2>
+    <div id="recommendationResult"></div>
+    
+    <!-- TradingView Stock Chart -->
+    <div id="tradingview_chart"></div>
+
+    <button id="goBackBtn">Go Back</button>
+  </div>
+
+  <script>
+    // Retrieve recommendation data from localStorage
+    const recommendationData = JSON.parse(localStorage.getItem('recommendationData'));
+    const recommendationDiv = document.getElementById('recommendationResult');
+
+    if (recommendationData) {
+      recommendationDiv.innerHTML = `
+        <p><strong>Stock:</strong> ${recommendationData.stock}</p>
+        <p><strong>Current Price:</strong> $${recommendationData.current_price.toFixed(2)}</p>
+        <p><strong>Predicted Trend:</strong> ${recommendationData.predicted_trend.toFixed(4)}</p>
+        <p><strong>Budget:</strong> $${recommendationData.budget.toFixed(2)}</p>
+        ${recommendationData.volume !== null ? `<p><strong>Volume (if selling):</strong> ${recommendationData.volume}</p>` : ''}
+        <p><strong>Recommendation:</strong> ${recommendationData.decision.toUpperCase()}</p>
+      `;
+
+      // Format stock symbol correctly
+      const formattedSymbol = formatStockSymbol(recommendationData.stock);
+      if (formattedSymbol) {
+        loadTradingViewChart(formattedSymbol);
+      } else {
+        console.error("Invalid stock symbol:", recommendationData.stock);
+      }
+    } else {
+      recommendationDiv.innerHTML = `<p>No recommendation data found. Please go back and submit the form.</p>`;
+    }
+
+    // Function to format stock symbol for TradingView
+    function formatStockSymbol(symbol) {
+      if (!symbol) return null;
+      
+      symbol = symbol.toUpperCase().trim(); // Ensure uppercase and no spaces
+
+      if (symbol.endsWith(".NS")) {
+        return `${symbol.replace(".NS", "")}`; // Convert to TradingView NSE format
+      }
+      if (symbol.endsWith(".BO")) {
+        return `${symbol.replace(".BO", "")}`; // Convert to TradingView BSE format
+      }
+      return symbol; // For US & other stocks
+    }
+
+    // Function to load TradingView Chart
+    function loadTradingViewChart(symbol) {
+  setTimeout(() => {
+    new TradingView.widget({
+      "container_id": "tradingview_chart",
+      "width": "100%",
+      "height": 500,
+      "symbol": symbol,
+      "interval": "D",
+      "timezone": "Etc/UTC",
+      "theme": "light",
+      "style": "1",
+      "locale": "en",
+      "toolbar_bg": "#f1f3f6",
+      "enable_publishing": false,
+      "withdateranges": true,
+      "hide_side_toolbar": true,
+      "allow_symbol_change": false,
+      "show_popup_button": false,  // 🔹 Disables the popup button
+      "hide_top_toolbar": true     // 🔹 Hides notifications
+    });
+  }, 1000); // Adds a small delay to avoid API restrictions
+}
+
+
+    // Go Back Button
+    document.getElementById('goBackBtn').addEventListener('click', () => {
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
+<!---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trade Recommendation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+   Full-Screen Hero with stock4.jpg 
+  <div class="hero-fullscreen">
+    <div class="content-box">
+      <h2>Your Trade Recommendation</h2>
+      <div id="recommendationResult"></div>
+      <button id="goBackBtn">Go Back</button>
+    </div>
+  </div>
+
+  <script>
+    // Retrieve recommendation data from localStorage
+    const recommendationData = JSON.parse(localStorage.getItem('recommendationData')) || {};
+    const recommendationDiv = document.getElementById('recommendationResult');
+
+    if (Object.keys(recommendationData).length) {
+      recommendationDiv.innerHTML = `
+        <p><strong>Stock:</strong> ${recommendationData.symbol}</p>
+        <p><strong>Current Price:</strong> $${recommendationData.current_price.toFixed(2)}</p>
+        <p><strong>Forecast Price:</strong> $${recommendationData.forecast_price.toFixed(2)}</p>
+        <p><strong>Budget:</strong> $${recommendationData.budget.toFixed(2)}</p>
+        ${
+          recommendationData.volume !== null
+            ? <p><strong>Volume (if selling):</strong> ${recommendationData.volume}</p>
+            : ''
+        }
+        <p><strong>Recommendation:</strong> ${recommendationData.recommendation.toUpperCase()}</p>
+      `;
+    } else {
+      recommendationDiv.innerHTML = <p>No recommendation data found. Please go back and submit the form.</p>;
+    }
+
+    // Go Back Button
+    document.getElementById('goBackBtn').addEventListener('click', () => {
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html> --->

@@ -1,0 +1,6 @@
+flask
+tensorflow
+torch
+yfinance
+pandas
+numpy
